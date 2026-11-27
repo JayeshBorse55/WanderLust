@@ -1,0 +1,8 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="form-page">
+  <h2>Create a new listing</h2>
+  <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+    <%- include("_form", { listing: {} }) %>
+    <button class="btn btn-brand mt-2">Add listing</button>
+  </form>
+</div>

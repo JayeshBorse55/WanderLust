@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg border-bottom sticky-top site-nav">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand brand" href="/listings" aria-label="Wanderlust home">
+      <i class="fa-regular fa-compass"></i><span class="brand-name">wanderlust</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <form class="search-form mx-lg-auto my-3 my-lg-0" role="search" action="/listings" method="get">
+        <% if (typeof category !== "undefined" && category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+        <input class="form-control search-inp" type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="Search destinations, cities, countries" aria-label="Search">
+        <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i><span class="d-none d-md-inline">Search</span></button>
+      </form>
+
+      <div class="navbar-nav align-items-lg-center">
+        <% if (!currUser) { %>
+          <a class="nav-link" href="/host/signup">Become a host</a>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } else if (currUser.role === "host") { %>
+          <a class="nav-link" href="/listings/new">Add listing</a>
+          <a class="nav-link" href="/host/listings">My listings</a>
+          <a class="nav-link" href="/host/bookings">Bookings</a>
+        <% } else { %>
+          <a class="nav-link" href="/bookings">My trips</a>
+        <% } %>
+
+        <% if (currUser) { %>
+          <span class="nav-link user-chip"><i class="fa-regular fa-user"></i> <%= currUser.username %> <span class="role-tag"><%= currUser.role %></span></span>
+          <form action="/logout" method="post" class="d-inline">
+            <button class="btn btn-link nav-link"><b>Log out</b></button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

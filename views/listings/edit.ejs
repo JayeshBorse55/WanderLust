@@ -1,0 +1,9 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="form-page">
+  <h2>Edit your listing</h2>
+  <form method="post" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
+    <%- include("_form", { listing, previewUrl }) %>
+    <button class="btn btn-brand mt-2">Save changes</button>
+    <a href="/listings/<%= listing._id %>" class="btn btn-outline-dark mt-2 ms-2">Cancel</a>
+  </form>
+</div>

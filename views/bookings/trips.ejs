@@ -1,0 +1,29 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="list-page">
+  <h2>My trips</h2>
+  <% if (bookings.length === 0) { %>
+    <div class="empty-state"><i class="fa-solid fa-suitcase-rolling"></i><h4>No trips yet</h4><p><a href="/listings">Find your next stay</a></p></div>
+  <% } else { %>
+    <% for (let b of bookings) { %>
+      <div class="booking-row">
+        <% if (b.listing) { %>
+          <img src="<%= b.listing.image.url.replace('/upload/', '/upload/w_240,h_180,c_fill,q_auto,f_auto/') %>" alt="" class="booking-thumb">
+        <% } %>
+        <div class="booking-main">
+          <h5 class="mb-1"><% if (b.listing) { %><a href="/listings/<%= b.listing._id %>"><%= b.listing.title %></a><% } else { %>Listing removed<% } %></h5>
+          <div class="text-muted small"><%= b.listing ? b.listing.location + ", " + b.listing.country : "" %></div>
+          <div class="mt-1"><%= fmtDate(b.checkIn) %> &rarr; <%= fmtDate(b.checkOut) %> &middot; <%= b.nights %> night<%= b.nights === 1 ? "" : "s" %> &middot; <%= b.guests %> guest<%= b.guests === 1 ? "" : "s" %></div>
+          <div class="mt-1"><b>&#8377;<%= b.total.toLocaleString("en-IN") %></b> <span class="text-muted small">incl. &#8377;<%= b.gst.toLocaleString("en-IN") %> GST</span></div>
+        </div>
+        <div class="booking-side">
+          <span class="status status-<%= b.status %>"><%= b.status %></span>
+          <% if (["pending", "confirmed"].includes(b.status) && b.checkIn > new Date()) { %>
+            <form method="post" action="/bookings/<%= b._id %>/cancel" data-confirm="Cancel this booking?">
+              <button class="btn btn-sm btn-outline-dark mt-2">Cancel</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    <% } %>
+  <% } %>
+</div>
